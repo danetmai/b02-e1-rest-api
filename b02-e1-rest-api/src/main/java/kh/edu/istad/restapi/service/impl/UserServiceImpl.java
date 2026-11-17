@@ -22,12 +22,12 @@ public class UserServiceImpl implements UserService {
     public void deleteById(UUID id) {
         boolean isFound = userRepository.select()
                 .stream()
-                .anyMatch(user -> user.id().equals(id));
+                .anyMatch(user -> user.getId().equals(id));
 
         IO.println("User with ID " + id + " is found: " + isFound);
 
         if (isFound)
-            userRepository.select().removeIf(user -> user.id().equals(id));
+            userRepository.select().removeIf(user -> user.getId().equals(id));
         else
             throw new RuntimeException("User not found");
     }
@@ -38,9 +38,9 @@ public class UserServiceImpl implements UserService {
         // TODO: Implement logic to retrieve user by ID
         return userRepository.select()
                 .stream()
-                .filter(user -> user.id().equals(id))
+                .filter(user -> user.getId().equals(id))
                 .findFirst()
-                .map(user -> new UserDto(user.id(), user.fullName()))
+                .map(user -> new UserDto(user.getId(), user.getFullName()))
                 .orElseThrow(() -> new RuntimeException("User not found"));
     }
 
@@ -55,7 +55,7 @@ public class UserServiceImpl implements UserService {
         );
 
         userRepository.select().add(user);
-        return new UserDto(user.id(), user.fullName());
+        return new UserDto(user.getId(), user.getFullName());
     }
 
 
@@ -63,10 +63,10 @@ public class UserServiceImpl implements UserService {
     public List<UserDto> getAll(String keyword) {
         return userRepository.select()
                 .stream()
-                .filter(user -> user.fullName().toLowerCase()
+                .filter(user -> user.getFullName().toLowerCase()
                         .contains(keyword.toLowerCase())
                 )
-                .map(user -> new UserDto(user.id(), user.fullName()))
+                .map(user -> new UserDto(user.getId(), user.getFullName()))
                 .toList();
     }
 

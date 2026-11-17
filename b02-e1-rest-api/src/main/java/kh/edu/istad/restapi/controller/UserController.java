@@ -2,6 +2,7 @@ package kh.edu.istad.restapi.controller;
 
 import kh.edu.istad.restapi.dto.UserAddDto;
 import kh.edu.istad.restapi.dto.UserDto;
+import kh.edu.istad.restapi.dto.UserUpdateDto;
 import kh.edu.istad.restapi.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -16,6 +17,15 @@ import java.util.UUID;
 public class UserController {
 
     private final UserService userService;
+
+
+    @PutMapping("/{id}")
+    public UserDto updateById(@PathVariable UUID id,
+                              @RequestBody UserUpdateDto userUpdateDto) {
+        return null;
+        //return userService.updateById(id, userUpdateDto);
+    }
+
 
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
