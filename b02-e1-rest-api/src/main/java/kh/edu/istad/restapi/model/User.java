@@ -27,4 +27,7 @@ public class User {
 
     @Column(nullable = false, length = 36)
     private String fullName;
+
+    @OneToOne
+    private Customer customer;
 }

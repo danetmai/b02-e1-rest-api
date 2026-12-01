@@ -20,54 +20,25 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void deleteById(UUID id) {
-        boolean isFound = userRepository.select()
-                .stream()
-                .anyMatch(user -> user.getId().equals(id));
 
-        IO.println("User with ID " + id + " is found: " + isFound);
-
-        if (isFound)
-            userRepository.select().removeIf(user -> user.getId().equals(id));
-        else
-            throw new RuntimeException("User not found");
     }
 
 
     @Override
     public UserDto getById(UUID id) {
-        // TODO: Implement logic to retrieve user by ID
-        return userRepository.select()
-                .stream()
-                .filter(user -> user.getId().equals(id))
-                .findFirst()
-                .map(user -> new UserDto(user.getId(), user.getFullName()))
-                .orElseThrow(() -> new RuntimeException("User not found"));
+        return null;
     }
 
 
     @Override
     public UserDto addNew(UserAddDto userAddDto) {
-        User user = new User(
-                UUID.randomUUID(),
-                userAddDto.username(),
-                userAddDto.password(),
-                userAddDto.fullName()
-        );
-
-        userRepository.select().add(user);
-        return new UserDto(user.getId(), user.getFullName());
+        return null;
     }
 
 
     @Override
     public List<UserDto> getAll(String keyword) {
-        return userRepository.select()
-                .stream()
-                .filter(user -> user.getFullName().toLowerCase()
-                        .contains(keyword.toLowerCase())
-                )
-                .map(user -> new UserDto(user.getId(), user.getFullName()))
-                .toList();
+        return null;
     }
 
 }
